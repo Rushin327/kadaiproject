@@ -1,0 +1,13 @@
+
+
+{% extends "base.html" %}
+{% block content %}
+<h1>お問い合わせフォーム</h1>
+<p>ご意見・ご質問はこちらからお送りください。</p>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">送信する</button>
+</form>
+{% endblock %}

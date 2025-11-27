@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}イベント管理{% endblock %}</title>
+    <style>
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            margin: 0 10px;
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>イベント管理システム</h1>
+        <nav>
+            <a href="{% url 'event_list' %}">一覧</a>|
+            <a href="{% url 'event_add' %}">新規追加</a> |
+            <a href="{% url 'event_list' %}">イベント一覧</a> |
+            <a href="{% url 'contact' %}">お問い合わせ</a>
+        </nav>
+    </header>
+
+    <div class="auth-status">
+        {% if user.is_authenticated %}
+            <p>ログイン中: {{ user.username }} |
+                <a href="{% url 'logout' %}">ログアウト</a>
+            </p>
+        {% else %}
+            <p><a href="{% url 'login' %}">ログイン</a></p>
+        {% endif %}
+    </div>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+
+
+</html>
+
+
+<div style="text-align:right; margin: 10px;">
+    {% if user.is_authenticated %}
+        {{ user.username }} さん | <a href="{% url 'logout' %}">ログアウト</a>
+    {% else %}
+        <a href="{% url 'login' %}">ログイン</a>
+    {% endif %}
+</div>

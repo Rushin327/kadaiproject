@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}イベント一覧{% endblock %}
+
+{% block content %}
+<h2>今後のイベント</h2>
+<ul>
+  {% for event in upcoming_events %}
+    <li>
+        {{ event.date }} - {{ event.title }}
+        {% if event.location %}({{ event.location }}){% endif %}
+        <a href="{% url 'event_edit' event.id %}">編集</a>
+        <a href="{% url 'event_delete' event.id %}">削除</a>
+    </li>
+  {% empty %}
+    <li>予定はありません</li>
+  {% endfor %}
+</ul>
+
+<h2>過去のイベント</h2>
+<ul>
+  {% for event in past_events %}
+    <li>
+        {{ event.date }} - {{ event.title }}
+        {% if event.location %}({{ event.location }}){% endif %}
+    </li>
+  {% empty %}
+    <li>過去イベントはありません</li>
+  {% endfor %}
+</ul>
+{% endblock %}
